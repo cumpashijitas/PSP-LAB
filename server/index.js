@@ -14,6 +14,8 @@
 // tenga la URL. Si defines ADMIN_USER y ADMIN_PASSWORD, se protegen con
 // autenticación HTTP básica (el navegador pedirá usuario/contraseña).
 
+require("dotenv").config();
+
 const path = require("path");
 const fs = require("fs");
 const express = require("express");
