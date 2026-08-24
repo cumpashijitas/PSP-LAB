@@ -1,0 +1,156 @@
+[
+  {
+    "id": "FaHJlAOc4wk1",
+    "title": "Anatómico de Esqueleto Humano Superior (Cráneo, Cervicales y Caja Torácica Alta)",
+    "description": "Set completo de modelos 3D de alta precisión anatómica que abarca la sección superior del esqueleto humano. Este kit incluye el cráneo detallado (con mandíbula y suturas craneales), la columna cervical completa (vértebras C1 a C7, incluyendo el atlas y el axis), el esternón y las costillas superiores correspondientes.",
+    "material": "PLA",
+    "price": "",
+    "tag": "Anatomía",
+    "image": "/uploads/522fnxWo-7.png",
+    "published": true,
+    "createdAt": 1787346594543
+  },
+  {
+    "id": "1GfscEabFZcP",
+    "title": "Réplica de carcaza de luz de placa trasera NISSAN",
+    "tag": "Automotriz",
+    "image": "/uploads/KOpLyioPrv.jpeg",
+    "published": true,
+    "createdAt": 1787454047871,
+    "description": "Reproducción de una carcaza de luz de placa trasera Nissan a partir de la pieza original. Modelada y fabricada mediante impresión 3D, respetando su geometría, dimensiones y puntos de montaje para obtener un repuesto funcional.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "_XPpi-xqqVE5",
+    "title": "Llave para radiador de motocicleta",
+    "tag": "MOTOCICLETAS",
+    "image": "/uploads/FEZcsdJmu_.png",
+    "published": true,
+    "createdAt": 1787454197858,
+    "description": "Herramienta diseñada y fabricada a medida para facilitar el acceso y accionamiento del radiador de una motocicleta. Su geometría fue desarrollada específicamente para adaptarse al componente y permitir su manipulación en espacios de difícil acceso.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "91-t9ryuS9Ih",
+    "title": "Réplica de moldura lateral de parachoques TOYOTA Vitz",
+    "tag": "Automotriz",
+    "image": "/uploads/pUC_BR36qx.jpeg",
+    "published": true,
+    "createdAt": 1787454480190,
+    "description": "Reproducción de una moldura lateral de parachoques Toyota Vitz a partir de la pieza original. La geometría fue replicada y adaptada para su fabricación mediante impresión 3D, conservando la forma, dimensiones y puntos de montaje necesarios para su instalación como pieza de reemplazo.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "R06oMkIJAItw",
+    "title": "Réplica de moldura trasera Toyota",
+    "tag": "Automotriz",
+    "image": "/uploads/qr-fRWG3aD.jpeg",
+    "published": true,
+    "createdAt": 1787454746434,
+    "description": "Reproducción de una moldura trasera Toyota a partir de la pieza original. Se replicaron su geometría, letras en relieve y puntos de fijación para fabricar un repuesto mediante impresión 3D, manteniendo las dimensiones y características principales de la pieza de referencia.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "_MshuavuUf1K",
+    "title": "Soporte vertical para cámara GoPro",
+    "tag": "Accesorio",
+    "image": "/uploads/j4c6Km8vfU.jpeg",
+    "published": true,
+    "createdAt": 1787454954131,
+    "description": "Soporte vertical diseñado para la instalación de cámaras GoPro y sistemas de montaje compatibles. Su geometría permite mantener la cámara en posición vertical y proporciona puntos de fijación para integrarla de forma segura en diferentes configuraciones y accesorios.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "Q3lINBUilUkN",
+    "title": "Tapa de batería Game Boy Advance",
+    "tag": "Accesorio",
+    "image": "/uploads/bZiwf8jQjw.jpeg",
+    "published": true,
+    "createdAt": 1787455096481,
+    "description": "Tapa de batería de reemplazo para Game Boy Advance, reproduciendo la forma y los puntos de encaje necesarios para adaptarse a la consola y sustituir una tapa original perdida o dañada.",
+    "material": "PLA",
+    "price": ""
+  },
+  {
+    "id": "Zj4r0NML_Tan",
+    "title": "Réplica de moldura lateral de parachoques Toyota Yaris",
+    "tag": "Automotriz",
+    "image": "/uploads/NrlyuaHRCZ.png",
+    "published": true,
+    "createdAt": 1787496933283,
+    "description": "Reproducción de una moldura lateral de parachoques Toyota Yaris a partir de la pieza original. La geometría fue replicada y adaptada para su fabricación mediante impresión 3D, conservando su forma, dimensiones y puntos de montaje para utilizarla como pieza de reemplazo.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "wgGL3k-z8dNm",
+    "title": "Tapa de portavasos TOYOTA Hilux",
+    "tag": "Automotriz",
+    "image": "/uploads/ckQlDqMk-7.jpeg",
+    "published": true,
+    "createdAt": 1787497247297,
+    "description": "Tapa de reemplazo para el portavasos de Toyota Hilux. La pieza reproduce la geometría y dimensiones necesarias para integrarse correctamente al mecanismo original, ofreciendo una solución para sustituir componentes interiores dañados o extraviados.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "u8qZ4EBlgZA_",
+    "title": "Adaptador para sensor de oxígeno",
+    "tag": "Prototipo",
+    "image": "/uploads/WjE-qZ8M4L.png",
+    "published": true,
+    "createdAt": 1787497818084,
+    "description": "Prototipo funcional desarrollado para validar el diseño de un adaptador mecánico para sensor de oxígeno. La impresión permitió comprobar dimensiones, roscas, ensamblaje y ajuste de sus componentes antes de una fabricación definitiva.",
+    "material": "ABS",
+    "price": ""
+  },
+  {
+    "id": "yOGHsAz-xCne",
+    "title": "Jalador para mueble 60 mm",
+    "tag": "Mobiliario",
+    "image": "/uploads/GlTUoHb6eO.png",
+    "published": true,
+    "createdAt": 1787498228415,
+    "description": "Fabricación de jalador para mobiliario, con 60 mm entre centros de fijación. Diseñado para adaptarse a las medidas específicas del mueble y ofrecer una solución funcional con una estética limpia y minimalista.",
+    "material": "PLA",
+    "price": ""
+  },
+  {
+    "id": "NkLOcQ5GwQGk",
+    "title": "Restauración y rediseño de parlante JBL",
+    "tag": "Adaptacion",
+    "image": "/uploads/SyBrTTFzOL.png",
+    "published": true,
+    "createdAt": 1787498802603,
+    "description": "Recuperación de un parlante JBL antiguo con la carcasa original dañada mediante el diseño y fabricación de una nueva estructura exterior. Se conservaron los componentes funcionales del equipo y se integraron en un gabinete completamente nuevo, fabricado mediante impresión 3D junto con su tapa y rejilla frontal.",
+    "material": "PLA",
+    "price": ""
+  },
+  {
+    "id": "C8OR0oXpU98L",
+    "title": "Férula termomoldeable para mano y antebrazo",
+    "tag": "Prototipado",
+    "image": "/uploads/feGYpuCdYR.png",
+    "published": true,
+    "createdAt": 1787499595895,
+    "description": "Fabricación mediante impresión 3D de una férula termomoldeable para mano y antebrazo. Impresa en PLA, su geometría permite aplicar calor de forma controlada para moldearla y adaptarla a la anatomía del usuario.",
+    "material": "PLA",
+    "price": ""
+  },
+  {
+    "id": "iCog0up9p1gt",
+    "title": "Férula de muñeca",
+    "tag": "Prototipado",
+    "image": "/uploads/eT5cVk4of0.png",
+    "published": true,
+    "createdAt": 1787499858493,
+    "description": "Prototipo de férula para muñeca fabricado mediante impresión 3D, con una geometría envolvente adaptada a la forma de la mano. Su estructura incorpora aperturas para reducir material, favorecer la ventilación y mantener una construcción ligera.",
+    "material": "PETG",
+    "price": ""
+  }
+]

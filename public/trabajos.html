@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="page-title">Todos los trabajos — PSP LAB</title>
+<meta name="description" content="Portafolio completo de piezas fabricadas por PSP LAB: impresión 3D en plásticos, nylon y fibra de carbono en Tarija, Bolivia." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050609'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%232f6fef' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div id="bg-mesh">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+  <div class="blob blob-6"></div>
+  <div class="blob blob-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="scrim"></div>
+</div>
+
+<header id="nav">
+  <a href="/#top" class="brand" aria-label="PSP LAB — inicio">
+    <span class="brand-logo-crop" hidden><img class="brand-logo" src="" alt="PSP LAB" /></span>
+    <span class="brand-mark">PSP<em>LAB</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="/#servicios">Servicios</a>
+    <a href="/#trabajos">Trabajos</a>
+    <a href="/#mision-vision">Nosotros</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+  <a class="nav-cta" id="nav-whatsapp" href="#" target="_blank" rel="noopener">Cotizar</a>
+</header>
+
+<main>
+  <section id="trabajos-full" class="subpage-main section-dark">
+    <div class="section-head">
+      <a class="subpage-back" href="/#trabajos">← Volver al inicio</a>
+      <span class="eyebrow" id="page-eyebrow">Portafolio</span>
+      <h2 class="section-title"><span id="page-title1">Todos los</span><br/><span id="page-title2">trabajos realizados.</span></h2>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+    <p id="gallery-empty" class="gallery-empty" hidden></p>
+  </section>
+</main>
+
+<footer id="contacto" class="section-dark">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-logo-crop" hidden><img class="brand-logo" src="" alt="PSP LAB" /></span>
+      <span class="brand-mark">PSP<em>LAB</em></span>
+      <p id="footer-tagline">Impresión 3D de precisión en Tarija, Bolivia.</p>
+    </div>
+    <div class="footer-links">
+      <span class="footer-heading">Contacto</span>
+      <a href="#" id="footer-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" id="footer-email">Email</a>
+      <a href="#" id="footer-instagram" target="_blank" rel="noopener">Instagram</a>
+      <span id="footer-extra-contacts"></span>
+    </div>
+    <div class="footer-links">
+      <span class="footer-heading">Ubicación</span>
+      <span class="footer-plain" id="footer-location">Tarija, Bolivia</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> PSP LAB. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<script src="/js/brand.js"></script>
+<script type="module">
+  import { initSubpage } from "/js/subpage.js";
+  initSubpage({
+    endpoint: "/api/jobs",
+    responseKey: "jobs",
+    contentKey: "trabajos",
+    fallbackTitle1: "Todos los",
+    fallbackTitle2: "trabajos realizados.",
+    pageLabel: "Todos los trabajos",
+    metaFields: ["material", "price"],
+    emptyMessage: "Aún no hay trabajos publicados. Sube tus primeras piezas desde el panel de administración (/admin.html).",
+  });
+</script>
+</body>
+</html>

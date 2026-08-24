@@ -1,0 +1,28 @@
+# Blueprint de Render — ver DEPLOY.md para el paso a paso.
+# Usa el plan "starter" (de pago, ~7 USD/mes) porque es el plan más barato
+# de Render que admite un disco persistente. Sin disco persistente, cada
+# trabajo/modelo/imagen que publiques desde /admin.html se perdería en
+# cada reinicio del servicio — ver DEPLOY.md si prefieres el plan free
+# y aceptas esa limitación.
+services:
+  - type: web
+    name: psp-lab
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATA_DIR
+        value: /data
+      - key: UPLOADS_DIR
+        value: /data/uploads
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: psp-lab-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# las imágenes ya publicadas SÍ se versionan: son el contenido real del
+# sitio y sirven de "semilla" para el primer arranque en el hosting
+# (ver DATA_DIR/UPLOADS_DIR en server/index.js y DEPLOY.md).

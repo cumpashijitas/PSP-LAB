@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Admin — PSP LAB</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050609'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%232f6fef' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+
+<div id="bg-mesh">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+  <div class="blob blob-6"></div>
+  <div class="blob blob-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="scrim"></div>
+</div>
+
+<div id="dashboard" class="admin-dashboard">
+  <header class="admin-header">
+    <a href="/" class="brand-logo-link">
+      <span class="brand-logo-crop" hidden><img class="brand-logo" src="" alt="PSP LAB" /></span>
+      <span class="brand-mark">PSP<em>LAB</em></span>
+    </a>
+    <div class="admin-header-actions">
+      <a href="/" target="_blank" class="admin-link">Ver sitio ↗</a>
+    </div>
+  </header>
+
+  <nav class="admin-tabs">
+    <button type="button" class="admin-tab is-active" data-tab="trabajos">Trabajos</button>
+    <button type="button" class="admin-tab" data-tab="modelos">Modelos 3D</button>
+    <button type="button" class="admin-tab" data-tab="contenido">Contenido del sitio</button>
+  </nav>
+
+  <!-- ============ TAB: TRABAJOS ============ -->
+  <main class="admin-main" id="tab-trabajos">
+    <section class="admin-panel">
+      <h2 id="form-title">Nuevo trabajo</h2>
+      <form id="job-form" class="admin-form">
+        <input type="hidden" id="job-id" value="" />
+
+        <label>
+          Título *
+          <input type="text" id="job-title" required placeholder="Ej. Soporte de motor personalizado" />
+        </label>
+
+        <label>
+          Descripción (una línea)
+          <textarea id="job-description" rows="3" placeholder="Pieza técnica automotriz impresa en fibra de carbono, tolerancia 0.1mm."></textarea>
+        </label>
+
+        <div class="admin-row">
+          <label>
+            Material
+            <input type="text" id="job-material" placeholder="Ej. Fibra de carbono" />
+          </label>
+          <label>
+            Precio (opcional)
+            <input type="text" id="job-price" placeholder="Ej. Bs 250" />
+          </label>
+        </div>
+
+        <label>
+          Etiqueta (opcional)
+          <input type="text" id="job-tag" placeholder="Ej. Automotriz" />
+        </label>
+
+        <label class="admin-file-label">
+          Imagen
+          <div class="admin-file-drop" id="job-image-drop">
+            <input type="file" id="job-image" accept="image/png, image/jpeg, image/webp, image/gif" />
+            <span id="job-image-hint">Haz clic o arrastra una foto aquí</span>
+          </div>
+        </label>
+
+        <div id="image-preview" class="admin-image-preview" hidden>
+          <img id="image-preview-img" alt="Vista previa" />
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Publicar trabajo</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit-btn" hidden>Cancelar edición</button>
+        </div>
+
+        <p id="form-msg" class="admin-msg" hidden></p>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Trabajos publicados</h2>
+      <div id="job-list" class="admin-job-list">
+        <p class="admin-empty">Cargando…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TAB: MODELOS 3D ============ -->
+  <main class="admin-main" id="tab-modelos" hidden>
+    <section class="admin-panel">
+      <h2 id="model-form-title">Nuevo modelo</h2>
+      <form id="model-form" class="admin-form">
+        <input type="hidden" id="model-id" value="" />
+
+        <label>
+          Título *
+          <input type="text" id="model-title" required placeholder="Ej. Soporte para motor — vista laminada" />
+        </label>
+
+        <label>
+          Descripción (una línea)
+          <textarea id="model-description" rows="3" placeholder="Vista del modelo en el laminador antes de imprimir, con soportes generados."></textarea>
+        </label>
+
+        <label>
+          Software / laminador
+          <input type="text" id="model-software" placeholder="Ej. Cura, PrusaSlicer, Fusion 360" />
+        </label>
+
+        <label>
+          Etiqueta (opcional)
+          <input type="text" id="model-tag" placeholder="Ej. Prototipo" />
+        </label>
+
+        <label class="admin-file-label">
+          Captura
+          <div class="admin-file-drop" id="model-image-drop">
+            <input type="file" id="model-image" accept="image/png, image/jpeg, image/webp, image/gif" />
+            <span id="model-image-hint">Haz clic o arrastra una captura aquí</span>
+          </div>
+        </label>
+
+        <div id="model-image-preview" class="admin-image-preview" hidden>
+          <img id="model-image-preview-img" alt="Vista previa" />
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary" id="model-submit-btn">Publicar modelo</button>
+          <button type="button" class="btn btn-ghost" id="model-cancel-edit-btn" hidden>Cancelar edición</button>
+        </div>
+
+        <p id="model-form-msg" class="admin-msg" hidden></p>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Modelos publicados</h2>
+      <div id="model-list" class="admin-job-list">
+        <p class="admin-empty">Cargando…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TAB: CONTENIDO DEL SITIO ============ -->
+  <main class="admin-main admin-main-single" id="tab-contenido" hidden>
+    <section class="admin-panel admin-panel-wide">
+      <h2>Editar contenido del sitio</h2>
+      <p class="admin-hint">Estos textos son los que se muestran en tiempo real en el sitio público. Guarda cada bloque por separado.</p>
+
+      <form id="content-form" class="admin-form admin-content-form">
+
+        <fieldset class="admin-fieldset">
+          <legend>Hero</legend>
+          <div class="admin-row">
+            <label>Línea 1 <input type="text" id="c-hero-line1" /></label>
+            <label>Línea 2 <input type="text" id="c-hero-line2" /></label>
+          </div>
+          <label>Subtítulo <input type="text" id="c-hero-subtitle" /></label>
+          <label>Texto secundario <input type="text" id="c-hero-tag" /></label>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Marquee (una frase por línea)</legend>
+          <textarea id="c-marquee" rows="6" placeholder="IMPRESIÓN 3D&#10;DISEÑO A MEDIDA&#10;PLÁSTICOS"></textarea>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Estadísticas</legend>
+          <div class="admin-stats-editor" id="c-stats-editor"></div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Sección "Servicios"</legend>
+          <label>Texto superior (eyebrow) <input type="text" id="c-servicios-eyebrow" /></label>
+          <div class="admin-row">
+            <label>Título línea 1 <input type="text" id="c-servicios-title1" /></label>
+            <label>Título línea 2 <input type="text" id="c-servicios-title2" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Los tres pilares</legend>
+          <div class="admin-pillars-editor" id="c-pillars-editor"></div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Sección "Materiales"</legend>
+          <label>Texto superior (eyebrow) <input type="text" id="c-materiales-eyebrow" /></label>
+          <div class="admin-row">
+            <label>Título línea 1 <input type="text" id="c-materiales-title1" /></label>
+            <label>Título línea 2 <input type="text" id="c-materiales-title2" /></label>
+          </div>
+          <div class="admin-pillars-editor" id="c-materiales-editor"></div>
+          <button type="button" class="admin-add-btn" id="add-material-btn">+ Agregar material</button>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Sección "Modelados" (encabezado — las capturas se suben en la pestaña "Modelos 3D")</legend>
+          <label>Texto superior (eyebrow) <input type="text" id="c-modelados-eyebrow" /></label>
+          <div class="admin-row">
+            <label>Título línea 1 <input type="text" id="c-modelados-title1" /></label>
+            <label>Título línea 2 <input type="text" id="c-modelados-title2" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Sección "Trabajos"</legend>
+          <label>Texto superior (eyebrow) <input type="text" id="c-trabajos-eyebrow" /></label>
+          <div class="admin-row">
+            <label>Título línea 1 <input type="text" id="c-trabajos-title1" /></label>
+            <label>Título línea 2 <input type="text" id="c-trabajos-title2" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Misión y Visión</legend>
+          <div class="admin-row">
+            <label>Título Misión <input type="text" id="c-mision-title" /></label>
+            <label>Título Visión <input type="text" id="c-vision-title" /></label>
+          </div>
+          <label>Texto de la Misión <textarea id="c-mision-text" rows="3"></textarea></label>
+          <label>Texto de la Visión <textarea id="c-vision-text" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Llamado a la acción final</legend>
+          <div class="admin-row">
+            <label>Línea 1 <input type="text" id="c-cta-line1" /></label>
+            <label>Línea 2 <input type="text" id="c-cta-line2" /></label>
+          </div>
+          <label>Línea destacada (color) <input type="text" id="c-cta-highlight" /></label>
+          <div class="admin-row">
+            <label>Texto botón principal <input type="text" id="c-cta-primary-label" /></label>
+            <label>Texto botón secundario <input type="text" id="c-cta-secondary-label" /></label>
+          </div>
+          <label>Link del botón secundario <input type="text" id="c-cta-secondary-link" placeholder="#trabajos" /></label>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>Contacto</legend>
+          <div class="admin-row">
+            <label>WhatsApp (solo números, con código de país) <input type="text" id="c-whatsapp" placeholder="59175449119" /></label>
+            <label>Email <input type="email" id="c-email" /></label>
+          </div>
+          <label>Mensaje predeterminado de WhatsApp <input type="text" id="c-whatsapp-message" /></label>
+          <div class="admin-row">
+            <label>Instagram (URL completa) <input type="text" id="c-instagram" placeholder="https://instagram.com/tu_usuario" /></label>
+            <label>Ubicación <input type="text" id="c-location" /></label>
+          </div>
+          <label>Frase corta del footer <input type="text" id="c-footer-tagline" /></label>
+
+          <span class="mini-label" style="margin-top: 8px;">Contactos adicionales (Facebook, TikTok, otro teléfono, etc. — se muestran en el footer)</span>
+          <div class="admin-contacts-editor" id="c-extra-contacts-editor"></div>
+          <button type="button" class="admin-add-btn" id="add-contact-btn">+ Agregar contacto</button>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
+          <legend>SEO / pestaña del navegador</legend>
+          <label>Título de la página <input type="text" id="c-seo-title" /></label>
+          <label>Descripción (para buscadores) <textarea id="c-seo-description" rows="2"></textarea></label>
+        </fieldset>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary" id="content-save-btn">Guardar todos los cambios</button>
+          <a href="/" target="_blank" class="btn btn-ghost">Ver sitio en vivo ↗</a>
+        </div>
+        <p id="content-msg" class="admin-msg" hidden></p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="/js/brand.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/admin-models.js"></script>
+<script src="/js/admin-content.js"></script>
+</body>
+</html>

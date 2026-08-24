@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="page-title">PSP LAB — Impresión 3D en Tarija, Bolivia</title>
+<meta id="page-description" name="description" content="PSP LAB: diseño y fabricación por impresión 3D en plásticos, nylon y fibra de carbono. Piezas funcionales, prototipos y soluciones a medida en Tarija, Bolivia." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050609'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%232f6fef' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/css/style.css" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="bg-mesh">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="blob blob-5"></div>
+  <div class="blob blob-6"></div>
+  <div class="blob blob-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="scrim"></div>
+</div>
+<div id="grain"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<div id="loader">
+  <div class="loader-mark">PSP<span>LAB</span></div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<header id="nav">
+  <a href="#top" class="brand" aria-label="PSP LAB — inicio">
+    <span class="brand-logo-crop" hidden><img class="brand-logo" src="" alt="PSP LAB" /></span>
+    <span class="brand-mark">PSP<em>LAB</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#mision-vision">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="nav-cta" id="nav-whatsapp" href="#" target="_blank" rel="noopener">Cotizar</a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO — orbe 3D de fondo, texto estático por encima ============ -->
+  <section id="hero" class="section-dark">
+    <div class="hero-pin">
+      <canvas id="hero-canvas"></canvas>
+
+      <div class="hero-copy">
+        <h1 class="kinetic-title" aria-label="PSP LAB">
+          <span class="line" data-line="1" id="hero-line1">PSP</span>
+          <span class="line" data-line="2" id="hero-line2">LAB</span>
+        </h1>
+        <p class="hero-sub" id="hero-subtitle">Diseñamos. Fabricamos. Hacemos realidad tus ideas.</p>
+        <p class="hero-tag" id="hero-tag">Impresión 3D en plásticos · nylon · fibra de carbono</p>
+      </div>
+
+      <div class="scroll-cue">
+        <span>Desliza para explorar</span>
+        <i></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee section-dark" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- ============ STATS ============ -->
+  <section id="stats">
+    <div class="stats-grid" id="stats-grid"></div>
+  </section>
+
+  <!-- ============ PILARES / SERVICIOS ============ -->
+  <section id="servicios" class="section-dark">
+    <div class="pillars-bg"></div>
+    <div class="section-head">
+      <span class="eyebrow" id="servicios-eyebrow">Qué hacemos</span>
+      <h2 class="section-title"><span id="servicios-title1">Tres formas de</span><br/><span id="servicios-title2">hacerlo realidad.</span></h2>
+    </div>
+
+    <div class="pillars" id="pillars-grid">
+      <article class="pillar" data-pillar="1">
+        <span class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="pillar-num">01</span>
+        <h3 class="pillar-title">Impresión 3D</h3>
+        <p class="pillar-desc">Fabricación de piezas funcionales, prototipos, repuestos y productos personalizados mediante impresión 3D FDM.</p>
+      </article>
+
+      <article class="pillar" data-pillar="2">
+        <span class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="pillar-num">02</span>
+        <h3 class="pillar-title">Diseño y Modelado 3D</h3>
+        <p class="pillar-desc">Diseñamos piezas desde cero, adaptamos modelos existentes y desarrollamos soluciones según tus medidas y necesidades.</p>
+      </article>
+
+      <article class="pillar" data-pillar="3">
+        <span class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a3 3 0 1 0-4.24 4.24L4 17v3h3l6.46-6.46a3 3 0 1 0 4.24-4.24l-2.5 2.5-2-2 2.5-2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="pillar-num">03</span>
+        <h3 class="pillar-title">Soluciones a Medida</h3>
+        <p class="pillar-desc">Recreamos piezas difíciles de conseguir y desarrollamos soluciones específicas para aplicaciones automotrices, técnicas, comerciales y personales.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ MATERIALES ============ -->
+  <section id="materiales" class="info-section">
+    <div class="section-head">
+      <span class="eyebrow" id="materiales-eyebrow">Con qué trabajamos</span>
+      <h2 class="section-title"><span id="materiales-title1">Materiales</span><br/><span id="materiales-title2">que usamos.</span></h2>
+    </div>
+    <div class="info-grid" id="materiales-grid"></div>
+  </section>
+
+  <!-- ============ MODELADOS (galería de capturas del laminador) ============ -->
+  <section id="modelados">
+    <div class="section-head">
+      <span class="eyebrow" id="modelados-eyebrow">Antes de imprimir</span>
+      <h2 class="section-title"><span id="modelados-title1">Modelado y</span><br/><span id="modelados-title2">laminado 3D.</span></h2>
+    </div>
+    <div id="models-gallery" class="gallery"></div>
+    <p id="models-gallery-empty" class="gallery-empty" hidden></p>
+    <div class="gallery-more" id="modelados-more" hidden>
+      <a href="/modelos.html" class="btn btn-ghost">Ver más modelos</a>
+    </div>
+  </section>
+
+  <!-- ============ TRABAJOS ============ -->
+  <section id="trabajos" class="section-dark">
+    <div class="section-head">
+      <span class="eyebrow" id="trabajos-eyebrow">Portafolio</span>
+      <h2 class="section-title"><span id="trabajos-title1">Trabajos</span><br/><span id="trabajos-title2">realizados.</span></h2>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+    <p id="gallery-empty" class="gallery-empty" hidden></p>
+    <div class="gallery-more" id="trabajos-more" hidden>
+      <a href="/trabajos.html" class="btn btn-ghost">Ver más trabajos</a>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN / VISIÓN ============ -->
+  <section id="mision-vision">
+    <div class="mv-grid">
+      <div class="mv-card">
+        <h3 id="mision-title">Misión</h3>
+        <p id="mision-text">Hacer accesible la fabricación digital, convirtiendo ideas en piezas físicas de alta precisión.</p>
+      </div>
+      <div class="mv-card">
+        <h3 id="vision-title">Visión</h3>
+        <p id="vision-text">Ser el laboratorio de referencia en impresión 3D del sur de Bolivia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINALE / CTA ============ -->
+  <section id="cta" class="section-dark">
+    <h2 class="cta-title">
+      <span id="cta-line1">¿Tienes una pieza</span><br/>
+      <span id="cta-line2">o una idea?</span><br/>
+      <span id="cta-highlight">Hagámosla realidad.</span>
+    </h2>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" id="cta-primary" href="#" target="_blank" rel="noopener">Cotizar mi proyecto</a>
+      <a class="btn btn-ghost" id="cta-secondary" href="#trabajos">Ver nuestros trabajos</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacto" class="section-dark">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-logo-crop" hidden><img class="brand-logo" src="" alt="PSP LAB" /></span>
+      <span class="brand-mark">PSP<em>LAB</em></span>
+      <p id="footer-tagline">Impresión 3D de precisión en Tarija, Bolivia.</p>
+    </div>
+    <div class="footer-links">
+      <span class="footer-heading">Contacto</span>
+      <a href="#" id="footer-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" id="footer-email">Email</a>
+      <a href="#" id="footer-instagram" target="_blank" rel="noopener">Instagram</a>
+      <span id="footer-extra-contacts"></span>
+    </div>
+    <div class="footer-links">
+      <span class="footer-heading">Ubicación</span>
+      <span class="footer-plain" id="footer-location">Tarija, Bolivia</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> PSP LAB. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<script src="/js/brand.js"></script>
+<script src="https://unpkg.com/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

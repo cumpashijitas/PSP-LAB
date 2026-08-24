@@ -1,0 +1,62 @@
+[
+  {
+    "id": "qa9Isz1TbUkN",
+    "title": "Adaptador Mecánico de Sensor de Oxigeno",
+    "tag": "Prototipo",
+    "image": "/uploads/iBH1STx8yl.png",
+    "published": true,
+    "createdAt": 1787351979914,
+    "description": "Modelo CAD paramétrico detallado de un extensor/espaciador para sensor de oxígeno (O2). Diseñado con precisión geométrica que incluye la sección de corte para visualizar las roscas internas, el conducto central de paso de gases y la rosca externa de acoplamiento al tubo de escape. Ideal para proyectos de ingeniería automotriz, diseño de sistemas de escape personalizados o impresión 3D en metal/filamento técnico.",
+    "software": "360 Fussion"
+  },
+  {
+    "id": "FWl6KRABh9mG",
+    "title": "Carcaza de luz de placa trasera NISSAN",
+    "tag": "Automotriz",
+    "image": "/uploads/BYP06I6cSx.png",
+    "published": true,
+    "createdAt": 1787451738457,
+    "description": "Modelo 3D detallado de un plafón o carcasa para luz de placa (matrícula) automotriz. Diseñado con precisión geométrica basada en componentes reales, ideal para integración en proyectos de automoción, simuladores o renders de visualización de vehículos.",
+    "software": "360 Fussion"
+  },
+  {
+    "id": "d37y_MNLEKzw",
+    "title": "Moldura trasera TOYOTA",
+    "tag": "Automotriz",
+    "image": "/uploads/SsrqLXejR5.png",
+    "published": true,
+    "createdAt": 1787452515006,
+    "description": "Réplica en 3D del panel de logotipo de Toyota. Cuenta con las letras de la marca moldeadas en relieve y los orificios en los extremos para los tornillos de sujeción. Perfecto para añadir un detalle realista y clásico a tus modelos de camionetas o pick-ups.",
+    "software": "360 Fussion"
+  },
+  {
+    "id": "FyTAc5Zxvl9p",
+    "title": "Clip Sujetador de Varilla de Capó",
+    "tag": "Automotriz",
+    "image": "/uploads/UPxP0A9tif.png",
+    "published": true,
+    "createdAt": 1787453070254,
+    "description": "Réplica digital optimizada de un clip sujetador para la varilla de soporte del capó. Esta pieza plástica suele romperse con frecuencia por el calor del motor, por lo que este modelo es ideal para impresión 3D como repuesto directo (se recomienda imprimir en filamentos resistentes al calor como PETG, ABS o Nylon).",
+    "software": "360 Fussion"
+  },
+  {
+    "id": "KxgLgqujJdYO",
+    "title": "Dispensador de Yerba Mate de Pared",
+    "tag": "Prototipo",
+    "image": "/uploads/mgrEPqLobu.png",
+    "published": true,
+    "createdAt": 1787453367449,
+    "description": "Modelo CAD detallado de un dispensador mecánico de yerba mate diseñado para montarse directamente en la pared. Cuenta con un diseño vertical que optimiza el espacio en la cocina, un depósito superior con tapa para mantener la yerba seca, una tolva cónica inferior para un flujo continuo y un mecanismo de dosificación en la base. Además, incluye una ranura frontal decorativa con la silueta de un mate que sirve para monitorizar el nivel de llenado.",
+    "software": "360 Fussion"
+  },
+  {
+    "id": "xl0Im4fhsZ_O",
+    "title": "Rediseño de carcasa para parlante JBL",
+    "tag": "Adaptacion",
+    "image": "/uploads/cu-hrtHB4c.png",
+    "published": true,
+    "createdAt": 1787498767508,
+    "description": "Diseño completo de una nueva carcasa para recuperar un parlante JBL antiguo cuya estructura exterior original se encontraba dañada. Se desarrollaron desde cero el gabinete, la tapa y la rejilla frontal, adaptando cada componente a las dimensiones y disposición del sistema original e incorporando una estética inspirada en amplificadores clásicos.",
+    "software": "SolidWorks"
+  }
+]

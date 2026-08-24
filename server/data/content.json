@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "line1": "PSP",
+    "line2": "LAB",
+    "subtitle": "Diseñamos. Fabricamos. Hacemos realidad tus ideas.",
+    "tag": "Impresión 3D en PLA, ABS, TPU Y PETG"
+  },
+  "marquee": [
+    "IMPRESIÓN 3D",
+    "DISEÑO A MEDIDA",
+    "PLÁSTICOS",
+    "DISEÑO EN 3D",
+    "FIBRA DE CARBONO",
+    "PROTOTIPADO"
+  ],
+  "stats": [
+    {
+      "value": 50,
+      "decimals": 0,
+      "suffix": "+",
+      "label": "Piezas Fabricadas"
+    },
+    {
+      "value": 4,
+      "decimals": 0,
+      "suffix": "+",
+      "label": "Materiales Disponibles"
+    },
+    {
+      "value": 0.1,
+      "decimals": 1,
+      "suffix": " mm",
+      "label": "de Precisión"
+    },
+    {
+      "value": 100,
+      "decimals": 0,
+      "suffix": "%",
+      "label": "Diseños Personalizados"
+    }
+  ],
+  "servicios": {
+    "eyebrow": "Qué hacemos",
+    "titleLine1": "Tres formas de",
+    "titleLine2": "hacerlo realidad."
+  },
+  "pillars": [
+    {
+      "title": "Impresión 3D",
+      "description": "Fabricación de piezas funcionales, prototipos, repuestos y productos personalizados mediante impresión 3D FDM."
+    },
+    {
+      "title": "Diseño y Modelado 3D",
+      "description": "Diseñamos piezas desde cero, adaptamos modelos existentes y desarrollamos soluciones según tus medidas y necesidades."
+    },
+    {
+      "title": "Soluciones a Medida",
+      "description": "Recreamos piezas difíciles de conseguir y desarrollamos soluciones específicas para aplicaciones automotrices, técnicas, comerciales y personales."
+    }
+  ],
+  "materiales": {
+    "eyebrow": "Con qué trabajamos",
+    "titleLine1": "Materiales",
+    "titleLine2": "que usamos.",
+    "items": [
+      {
+        "name": "PLA",
+        "description": "Excelente acabado y precisión. Ideal para prototipos, modelos, piezas decorativas y productos de uso general.",
+        "image": "/uploads/QIaDVWm5I7.jpg"
+      },
+      {
+        "name": "ABS",
+        "description": "Resistente a impactos y a temperaturas más elevadas. Ideal para piezas funcionales, carcasas y aplicaciones técnicas y automotrices.",
+        "image": "/uploads/rbAYqspXgF.jpg"
+      },
+      {
+        "name": "PETG",
+        "description": "Combina buena resistencia mecánica, durabilidad y cierta flexibilidad. Ideal para piezas funcionales, soportes, componentes y productos de uso cotidiano.",
+        "image": "/uploads/QyAyKxtnqj.jpg"
+      },
+      {
+        "name": "TPU",
+        "description": "Material flexible y resistente. Ideal para protectores, juntas, amortiguadores, piezas elásticas y componentes que necesitan absorber impactos o deformarse.",
+        "image": "/uploads/lzKtIM6gfU.jpg"
+      },
+      {
+        "name": "¿No sabes qué material necesitas?",
+        "description": "Nosotros seleccionamos el más adecuado según el uso, resistencia, temperatura y flexibilidad que requiera tu pieza.",
+        "image": "/uploads/toGkXyThd4.png"
+      }
+    ]
+  },
+  "modelados": {
+    "eyebrow": "Antes de imprimir",
+    "titleLine1": "Modelado y",
+    "titleLine2": "laminado 3D."
+  },
+  "trabajos": {
+    "eyebrow": "Portafolio",
+    "titleLine1": "Trabajos",
+    "titleLine2": "realizados."
+  },
+  "mision": {
+    "title": "Misión",
+    "text": "Hacer accesible la fabricación digital, convirtiendo ideas en piezas físicas de alta precisión, rápido y a la medida de cada cliente."
+  },
+  "vision": {
+    "title": "Visión",
+    "text": "Ser el laboratorio de referencia en impresión 3D del sur de Bolivia, impulsando la innovación en diseño y manufactura local."
+  },
+  "cta": {
+    "line1": "¿Tienes una pieza",
+    "line2": "o una idea?",
+    "highlight": "Hagámosla realidad.",
+    "primaryLabel": "Cotizar mi proyecto",
+    "secondaryLabel": "Ver nuestros trabajos",
+    "secondaryLink": "#trabajos"
+  },
+  "contact": {
+    "whatsapp": "59175449119",
+    "whatsappMessage": "Hola PSP LAB, quiero cotizar una pieza",
+    "email": "velardep44@gmail.com",
+    "instagram": "",
+    "location": "Tarija, Bolivia",
+    "footerTagline": "Impresión 3D de precisión en Tarija, Bolivia.",
+    "extra": []
+  },
+  "seo": {
+    "title": "PSP LAB — Impresión 3D en Tarija, Bolivia",
+    "description": "PSP LAB: diseño y fabricación por impresión 3D en plásticos, nylon y fibra de carbono. Piezas funcionales, prototipos y soluciones a medida en Tarija, Bolivia."
+  }
+}
