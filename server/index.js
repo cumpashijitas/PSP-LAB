@@ -2,13 +2,15 @@
 // Sirve el sitio estatico + API del panel de administracion para publicar
 // trabajos, modelos 3D y el contenido editable del sitio.
 //
-// Persistencia: por defecto todo se guarda dentro del propio proyecto
-// (server/data, server/uploads) — perfecto para correrlo en tu máquina.
-// En un hosting con disco efímero (la mayoría de planes gratuitos), esos
-// archivos se BORRAN en cada redeploy/reinicio. Para evitarlo, define las
-// variables de entorno DATA_DIR y UPLOADS_DIR apuntando a un disco
-// persistente (ej. en Render: un "Disk" montado en /data) — la primera vez
-// que arranque, se copia ahí el contenido inicial del repo automáticamente.
+// Persistencia (dos modos, automáticos según variables de entorno):
+//   - Local / sin configurar nada: todo se guarda en archivos dentro del
+//     propio proyecto (server/data, server/uploads). Perfecto para
+//     desarrollar en tu máquina, cero dependencias externas.
+//   - Con SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY definidas: los datos
+//     (content/jobs/models) se guardan en una tabla de Supabase y las
+//     imágenes en un bucket de Supabase Storage — sobreviven a reinicios
+//     y redeploys aunque el hosting tenga disco efímero (ej. Render Free).
+//     Ver DEPLOY.md para el paso a paso de creación del proyecto.
 //
 // Admin: por defecto /admin.html y /api/admin/* quedan abiertos a quien
 // tenga la URL. Si defines ADMIN_USER y ADMIN_PASSWORD, se protegen con
@@ -21,70 +23,113 @@ const fs = require("fs");
 const express = require("express");
 const multer = require("multer");
 const { nanoid } = require("nanoid");
+const { createClient } = require("@supabase/supabase-js");
 
 const ROOT = path.join(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
-
-const REPO_DATA_DIR = path.join(__dirname, "data");
-const REPO_UPLOADS_DIR = path.join(__dirname, "uploads");
-const DATA_DIR = process.env.DATA_DIR || REPO_DATA_DIR;
-const UPLOADS_DIR = process.env.UPLOADS_DIR || REPO_UPLOADS_DIR;
+const DATA_DIR = path.join(__dirname, "data");
+const UPLOADS_DIR = path.join(__dirname, "uploads");
 const CONTENT_FILE = path.join(DATA_DIR, "content.json");
 
 const PORT = process.env.PORT || 4300;
 
-// --- asegurar carpetas base ---
+// --- asegurar carpetas base (solo hacen falta en modo local) ---
 for (const dir of [DATA_DIR, UPLOADS_DIR]) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 }
 
-// --- si DATA_DIR/UPLOADS_DIR apuntan a un disco externo (persistente) y
-// todavía está vacío, se siembra una sola vez con el contenido del repo
-// (para no arrancar con el sitio en blanco en el primer deploy) ---
-if (DATA_DIR !== REPO_DATA_DIR && fs.existsSync(REPO_DATA_DIR)) {
-  for (const file of fs.readdirSync(REPO_DATA_DIR)) {
-    const dest = path.join(DATA_DIR, file);
-    if (!fs.existsSync(dest)) fs.copyFileSync(path.join(REPO_DATA_DIR, file), dest);
-  }
-}
-if (UPLOADS_DIR !== REPO_UPLOADS_DIR && fs.existsSync(REPO_UPLOADS_DIR)) {
-  for (const file of fs.readdirSync(REPO_UPLOADS_DIR)) {
-    if (file === ".gitkeep") continue;
-    const dest = path.join(UPLOADS_DIR, file);
-    if (!fs.existsSync(dest)) fs.copyFileSync(path.join(REPO_UPLOADS_DIR, file), dest);
-  }
-}
+// --- Supabase (opcional): si están las dos variables, se usa como backend
+// de datos + imágenes; si no, todo sigue funcionando con archivos locales ---
+const SUPABASE_URL = process.env.SUPABASE_URL || "";
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const SUPABASE_TABLE = process.env.SUPABASE_TABLE || "site_data";
+const SUPABASE_BUCKET = process.env.SUPABASE_BUCKET || "uploads";
+const supabase =
+  SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+    : null;
+const USE_SUPABASE = !!supabase;
 
-function readContent() {
+// --- lectura/escritura de "colecciones" (content / jobs / models), como
+// pares clave-valor. En Supabase viven como filas de una sola tabla; en
+// local, cada clave es su propio archivo .json dentro de server/data. ---
+async function readKV(key, fallback) {
+  if (USE_SUPABASE) {
+    const { data, error } = await supabase.from(SUPABASE_TABLE).select("value").eq("key", key).maybeSingle();
+    if (error) {
+      console.error(`Error leyendo "${key}" de Supabase:`, error.message);
+      return fallback;
+    }
+    return data ? data.value : fallback;
+  }
+  const file = path.join(DATA_DIR, `${key}.json`);
   try {
-    const raw = fs.readFileSync(CONTENT_FILE, "utf-8");
-    return JSON.parse(raw);
+    if (!fs.existsSync(file)) return fallback;
+    return JSON.parse(fs.readFileSync(file, "utf-8"));
   } catch (err) {
-    console.error("Error leyendo content.json:", err);
-    return {};
+    console.error(`Error leyendo ${file}:`, err);
+    return fallback;
   }
 }
 
-function writeContent(content) {
-  fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2), "utf-8");
+async function writeKV(key, value) {
+  if (USE_SUPABASE) {
+    const { error } = await supabase
+      .from(SUPABASE_TABLE)
+      .upsert({ key, value, updated_at: new Date().toISOString() });
+    if (error) throw error;
+    return;
+  }
+  const file = path.join(DATA_DIR, `${key}.json`);
+  fs.writeFileSync(file, JSON.stringify(value, null, 2), "utf-8");
 }
 
-// --- multer: subida de imagenes ---
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOADS_DIR),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname || "").toLowerCase() || ".jpg";
-    cb(null, `${nanoid(10)}${ext}`);
-  },
-});
+// --- imágenes: multer guarda en memoria (no en disco) para poder mandarlas
+// tal cual a Supabase Storage; en modo local se vuelcan a server/uploads. ---
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 15 * 1024 * 1024 }, // 15MB
   fileFilter: (req, file, cb) => {
     const ok = /^image\/(jpeg|png|webp|gif)$/i.test(file.mimetype);
     cb(ok ? null : new Error("Formato de imagen no soportado"), ok);
   },
 });
+
+function extOf(file) {
+  return path.extname(file.originalname || "").toLowerCase() || ".jpg";
+}
+
+// sube un archivo recibido por multer y devuelve la URL/ruta pública a guardar
+async function saveUploadedFile(file) {
+  if (!file) return null;
+  const filename = `${nanoid(10)}${extOf(file)}`;
+
+  if (USE_SUPABASE) {
+    const { error } = await supabase.storage.from(SUPABASE_BUCKET).upload(filename, file.buffer, {
+      contentType: file.mimetype,
+      upsert: false,
+    });
+    if (error) throw error;
+    const { data } = supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(filename);
+    return data.publicUrl;
+  }
+
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), file.buffer);
+  return `/uploads/${filename}`;
+}
+
+// borra una imagen previamente guardada (al reemplazarla o al eliminar el ítem)
+async function deleteUploadedFile(imageRef) {
+  if (!imageRef) return;
+  if (USE_SUPABASE) {
+    const filename = imageRef.split("/").pop();
+    const { error } = await supabase.storage.from(SUPABASE_BUCKET).remove([filename]);
+    if (error) console.error("Error borrando imagen de Supabase:", error.message);
+    return;
+  }
+  const imgPath = path.join(UPLOADS_DIR, path.basename(imageRef));
+  fs.unlink(imgPath, () => {});
+}
 
 const app = express();
 app.use(express.json());
@@ -114,67 +159,66 @@ app.use(express.static(PUBLIC_DIR));
 app.use("/uploads", express.static(UPLOADS_DIR));
 
 // --- API publica: contenido editable del sitio ---
-app.get("/api/content", (req, res) => {
-  res.json({ ok: true, content: readContent() });
+app.get("/api/content", async (req, res) => {
+  res.json({ ok: true, content: await readKV("content", {}) });
 });
 
 // --- API admin: guardar contenido del sitio (reemplaza el documento completo) ---
-app.put("/api/admin/content", (req, res) => {
+app.put("/api/admin/content", async (req, res) => {
   const incoming = req.body;
   if (!incoming || typeof incoming !== "object") {
     return res.status(400).json({ ok: false, error: "Contenido inválido" });
   }
-  writeContent(incoming);
-  res.json({ ok: true, content: incoming });
+  try {
+    await writeKV("content", incoming);
+    res.json({ ok: true, content: incoming });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, error: "Error guardando el contenido" });
+  }
 });
 
 // --- API admin: subida suelta de una imagen (usada por bloques de "contenido
 // del sitio" que no son una colección propia, ej. la imagen de un material) ---
-app.post("/api/admin/upload", upload.single("image"), (req, res) => {
+app.post("/api/admin/upload", upload.single("image"), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ ok: false, error: "No se recibió ninguna imagen" });
   }
-  res.json({ ok: true, url: `/uploads/${req.file.filename}` });
+  try {
+    const url = await saveUploadedFile(req.file);
+    res.json({ ok: true, url });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, error: "Error subiendo la imagen" });
+  }
 });
 
 /**
  * Crea un set de rutas CRUD reutilizable para una "colección" con imagen
- * (trabajos, modelos 3D...). Cada colección vive en su propio archivo JSON.
+ * (trabajos, modelos 3D...). Cada colección vive en su propia clave/archivo.
  *
  * fields: campos de texto propios de esa colección (además de title/tag).
  */
-function registerCollectionRoutes({ name, file, fields }) {
-  const dataFile = path.join(DATA_DIR, file);
-  if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, "[]", "utf-8");
-
-  function readAll() {
-    try {
-      return JSON.parse(fs.readFileSync(dataFile, "utf-8") || "[]");
-    } catch (err) {
-      console.error(`Error leyendo ${file}:`, err);
-      return [];
-    }
-  }
-  function writeAll(items) {
-    fs.writeFileSync(dataFile, JSON.stringify(items, null, 2), "utf-8");
-  }
+function registerCollectionRoutes({ name, fields }) {
+  const readAll = () => readKV(name, []);
+  const writeAll = (items) => writeKV(name, items);
 
   // pública: solo publicados
-  app.get(`/api/${name}`, (req, res) => {
-    const items = readAll()
+  app.get(`/api/${name}`, async (req, res) => {
+    const items = (await readAll())
       .filter((it) => it.published !== false)
       .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     res.json({ ok: true, [name]: items });
   });
 
   // admin: todos (incl. ocultos)
-  app.get(`/api/admin/${name}`, (req, res) => {
-    const items = readAll().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  app.get(`/api/admin/${name}`, async (req, res) => {
+    const items = (await readAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     res.json({ ok: true, [name]: items });
   });
 
   // admin: crear
-  app.post(`/api/admin/${name}`, upload.single("image"), (req, res) => {
+  app.post(`/api/admin/${name}`, upload.single("image"), async (req, res) => {
     try {
       const body = req.body || {};
       if (!body.title || !body.title.trim()) {
@@ -184,16 +228,16 @@ function registerCollectionRoutes({ name, file, fields }) {
         id: nanoid(12),
         title: body.title.trim(),
         tag: (body.tag || "").trim(),
-        image: req.file ? `/uploads/${req.file.filename}` : null,
+        image: await saveUploadedFile(req.file),
         published: true,
         createdAt: Date.now(),
       };
       fields.forEach((f) => {
         item[f] = (body[f] || "").trim();
       });
-      const items = readAll();
+      const items = await readAll();
       items.push(item);
-      writeAll(items);
+      await writeAll(items);
       res.json({ ok: true, item });
     } catch (err) {
       console.error(err);
@@ -202,57 +246,65 @@ function registerCollectionRoutes({ name, file, fields }) {
   });
 
   // admin: actualizar
-  app.put(`/api/admin/${name}/:id`, upload.single("image"), (req, res) => {
-    const items = readAll();
-    const idx = items.findIndex((it) => it.id === req.params.id);
-    if (idx === -1) return res.status(404).json({ ok: false, error: "No encontrado" });
+  app.put(`/api/admin/${name}/:id`, upload.single("image"), async (req, res) => {
+    try {
+      const items = await readAll();
+      const idx = items.findIndex((it) => it.id === req.params.id);
+      if (idx === -1) return res.status(404).json({ ok: false, error: "No encontrado" });
 
-    const body = req.body || {};
-    const item = items[idx];
-    if (body.title !== undefined) item.title = body.title.trim();
-    if (body.tag !== undefined) item.tag = body.tag.trim();
-    if (body.published !== undefined) item.published = body.published === "true" || body.published === true;
-    fields.forEach((f) => {
-      if (body[f] !== undefined) item[f] = body[f].trim();
-    });
-    if (req.file) item.image = `/uploads/${req.file.filename}`;
+      const body = req.body || {};
+      const item = items[idx];
+      if (body.title !== undefined) item.title = body.title.trim();
+      if (body.tag !== undefined) item.tag = body.tag.trim();
+      if (body.published !== undefined) item.published = body.published === "true" || body.published === true;
+      fields.forEach((f) => {
+        if (body[f] !== undefined) item[f] = body[f].trim();
+      });
+      if (req.file) item.image = await saveUploadedFile(req.file);
 
-    items[idx] = item;
-    writeAll(items);
-    res.json({ ok: true, item });
+      items[idx] = item;
+      await writeAll(items);
+      res.json({ ok: true, item });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ ok: false, error: "Error guardando" });
+    }
   });
 
   // admin: eliminar
-  app.delete(`/api/admin/${name}/:id`, (req, res) => {
-    const items = readAll();
-    const idx = items.findIndex((it) => it.id === req.params.id);
-    if (idx === -1) return res.status(404).json({ ok: false, error: "No encontrado" });
-    const [removed] = items.splice(idx, 1);
-    writeAll(items);
-    if (removed.image) {
-      const imgPath = path.join(UPLOADS_DIR, path.basename(removed.image));
-      fs.unlink(imgPath, () => {});
+  app.delete(`/api/admin/${name}/:id`, async (req, res) => {
+    try {
+      const items = await readAll();
+      const idx = items.findIndex((it) => it.id === req.params.id);
+      if (idx === -1) return res.status(404).json({ ok: false, error: "No encontrado" });
+      const [removed] = items.splice(idx, 1);
+      await writeAll(items);
+      if (removed.image) await deleteUploadedFile(removed.image);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ ok: false, error: "Error eliminando" });
     }
-    res.json({ ok: true });
   });
 }
 
 // --- trabajos realizados ---
 registerCollectionRoutes({
   name: "jobs",
-  file: "jobs.json",
   fields: ["description", "material", "price"],
 });
 
 // --- modelos 3D (capturas del laminador/slicer) ---
 registerCollectionRoutes({
   name: "models",
-  file: "models.json",
   fields: ["description", "software"],
 });
 
 app.listen(PORT, () => {
   console.log(`\nPSP LAB corriendo en http://localhost:${PORT}`);
+  console.log(
+    `Datos: ${USE_SUPABASE ? `Supabase (tabla "${SUPABASE_TABLE}", bucket "${SUPABASE_BUCKET}")` : "archivos locales (server/data, server/uploads)"}`
+  );
   console.log(
     `Panel admin (${ADMIN_PASSWORD ? "protegido con contraseña" : "SIN contraseña"}) en http://localhost:${PORT}/admin.html\n`
   );
