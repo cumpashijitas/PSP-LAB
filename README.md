@@ -14,7 +14,11 @@ Luego abre:
 - Sitio: http://localhost:4300
 - Panel admin: http://localhost:4300/admin.html — **sin contraseña**, abierto a quien tenga esa URL
 
-⚠️ El panel admin no tiene ninguna protección. Sirve para uso local en tu propia máquina. Si alguna vez publicas este sitio en internet, cualquiera que entre a `/admin.html` podrá publicar, editar o borrar trabajos — para eso habría que agregar autenticación de nuevo.
+⚠️ Por defecto el panel admin no tiene contraseña — cualquiera que entre a `/admin.html` puede publicar, editar o borrar contenido. Para publicar el sitio en internet, protégelo con las variables de entorno `ADMIN_USER` / `ADMIN_PASSWORD` (ver `.env.example` y `DEPLOY.md`).
+
+## Publicar el sitio en internet
+
+Este proyecto **no es estático** (tiene un servidor Express con su propia API), así que no se puede subir tal cual a Netlify. Ver [`DEPLOY.md`](./DEPLOY.md) para el paso a paso completo en un hosting que sí corre Node (Render).
 
 ## Publicar trabajos
 
