@@ -49,19 +49,24 @@ const supabase =
     ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
     : null;
 const USE_SUPABASE = !!supabase;
+const SUPABASE_TIMEOUT_MS = 6000;
+
+// evita que una caída de red de Supabase deje una petición colgada
+// indefinidamente (sin esto, un timeout de socket puede tardar minutos) —
+// a los SUPABASE_TIMEOUT_MS se da por perdida esa llamada puntual y se
+// sigue con el respaldo local, sin bloquear al visitante ni al admin.
+function withTimeout(promise, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Supabase no respondió a tiempo (${label})`)), SUPABASE_TIMEOUT_MS);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 
 // --- lectura/escritura de "colecciones" (content / jobs / models), como
 // pares clave-valor. En Supabase viven como filas de una sola tabla; en
 // local, cada clave es su propio archivo .json dentro de server/data. ---
-async function readKV(key, fallback) {
-  if (USE_SUPABASE) {
-    const { data, error } = await supabase.from(SUPABASE_TABLE).select("value").eq("key", key).maybeSingle();
-    if (error) {
-      console.error(`Error leyendo "${key}" de Supabase:`, error.message);
-      return fallback;
-    }
-    return data ? data.value : fallback;
-  }
+function readLocalCache(key, fallback) {
   const file = path.join(DATA_DIR, `${key}.json`);
   try {
     if (!fs.existsSync(file)) return fallback;
@@ -72,11 +77,43 @@ async function readKV(key, fallback) {
   }
 }
 
+function writeLocalCache(key, value) {
+  try {
+    fs.writeFileSync(path.join(DATA_DIR, `${key}.json`), JSON.stringify(value, null, 2), "utf-8");
+  } catch (err) {
+    // best-effort: si el disco es de solo lectura o falla, no es crítico —
+    // solo se pierde el respaldo, no el dato real (que vive en Supabase)
+    console.error(`No se pudo actualizar la copia local de "${key}":`, err.message || err);
+  }
+}
+
+async function readKV(key, fallback) {
+  if (!USE_SUPABASE) return readLocalCache(key, fallback);
+
+  try {
+    const { data, error } = await withTimeout(
+      supabase.from(SUPABASE_TABLE).select("value").eq("key", key).maybeSingle(),
+      `leer "${key}"`
+    );
+    if (error) throw error;
+    const value = data ? data.value : fallback;
+    // se guarda una copia local de "última buena conocida" — si Supabase
+    // tiene una caída momentánea, el sitio sigue mostrando esto en vez de
+    // quedar en blanco (ver más abajo, catch)
+    writeLocalCache(key, value);
+    return value;
+  } catch (err) {
+    console.error(`Supabase no respondió al leer "${key}", usando la última copia guardada:`, err.message || err);
+    return readLocalCache(key, fallback);
+  }
+}
+
 async function writeKV(key, value) {
   if (USE_SUPABASE) {
-    const { error } = await supabase
-      .from(SUPABASE_TABLE)
-      .upsert({ key, value, updated_at: new Date().toISOString() });
+    const { error } = await withTimeout(
+      supabase.from(SUPABASE_TABLE).upsert({ key, value, updated_at: new Date().toISOString() }),
+      `guardar "${key}"`
+    );
     if (error) throw error;
     return;
   }
@@ -105,10 +142,13 @@ async function saveUploadedFile(file) {
   const filename = `${nanoid(10)}${extOf(file)}`;
 
   if (USE_SUPABASE) {
-    const { error } = await supabase.storage.from(SUPABASE_BUCKET).upload(filename, file.buffer, {
-      contentType: file.mimetype,
-      upsert: false,
-    });
+    const { error } = await withTimeout(
+      supabase.storage.from(SUPABASE_BUCKET).upload(filename, file.buffer, {
+        contentType: file.mimetype,
+        upsert: false,
+      }),
+      "subir imagen"
+    );
     if (error) throw error;
     const { data } = supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(filename);
     return data.publicUrl;
@@ -123,8 +163,12 @@ async function deleteUploadedFile(imageRef) {
   if (!imageRef) return;
   if (USE_SUPABASE) {
     const filename = imageRef.split("/").pop();
-    const { error } = await supabase.storage.from(SUPABASE_BUCKET).remove([filename]);
-    if (error) console.error("Error borrando imagen de Supabase:", error.message);
+    try {
+      const { error } = await withTimeout(supabase.storage.from(SUPABASE_BUCKET).remove([filename]), "borrar imagen");
+      if (error) throw error;
+    } catch (err) {
+      console.error("Error borrando imagen de Supabase:", err.message || err);
+    }
     return;
   }
   const imgPath = path.join(UPLOADS_DIR, path.basename(imageRef));
